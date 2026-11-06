@@ -69,8 +69,13 @@ pct = rl_5h.get("used_percentage")
 reset_ts = rl_5h.get("resets_at")
 
 rate_limit_str = "--"
+rate_limit_icon = "⏰"
 if pct is not None:
     pct_int = int(pct)
+
+    # Icon follows the season: calm up to 50%, autumn after, late autumn from 90%
+    if pct_int >= 90: rate_limit_icon = "🍁"
+    elif pct_int > 50: rate_limit_icon = "🍂"
 
     # Define colors
     if pct_int >= 90: color = "\033[38;5;160m"   # RED (Red3)
@@ -126,6 +131,6 @@ def ollama_str() -> str:
 parts = ["🌳 " + model, "🌿 " + usage_str]
 if show_tokens:
     parts.append("🦥 " + tokens_str)
-parts.append("⚡ " + ollama_str() if show_ollama else "⏰ " + rate_limit_str)
+parts.append("⚡ " + ollama_str() if show_ollama else rate_limit_icon + " " + rate_limit_str)
 print(" | ".join(parts), end="")
 '

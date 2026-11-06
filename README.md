@@ -12,7 +12,7 @@ A custom statusline script for [Claude Code](https://claude.ai/claude-code) that
 
 or with tokens and block-style bar:
 ```
-🌳 Opus 4.6 | 🌿 10% | 🦥 422 in / 2k out | ⏰ 5h ████████░░ 89% resets 15:40
+🌳 Opus 4.6 | 🌿 10% | 🦥 422 in / 2k out | 🍂 5h ████████░░ 89% resets 15:40
 ```
 
 or with no bar:
@@ -30,7 +30,7 @@ or with a local model served by [Ollama](https://ollama.com) (`--ollama`):
 | 🌳 Model | Active Claude model name |
 | 🌿 Context | Context window usage percentage |
 | 🦥 Tokens | Session token usage (input / output) — optional, see [Options](#options) |
-| ⏰ Rate Limit | 5-hour rate limit usage bar, percentage, and reset time (24h format) |
+| ⏰ Rate Limit | 5-hour rate limit usage bar, percentage, and reset time (24h format); the icon turns 🍂 above 50% and 🍁 from 90% |
 | ⚡ Ollama | Share of the loaded local model in VRAM (the rest runs on CPU) and its size — replaces ⏰ with `--ollama` |
 
 ## Prerequisites
