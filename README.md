@@ -7,17 +7,17 @@ A custom statusline script for [Claude Code](https://claude.ai/claude-code) that
 ## What It Shows
 
 ```
-🌳 Opus 4.6 | 🌿 12% | ⏱️ 5h ···ᗧ•••••• 42% resets 14:00
+🌳 Opus 4.6 | 🌿 12% | ⏳ 5h ···ᗧ•••••• 42% resets 14:00
 ```
 
 or with tokens and block-style bar:
 ```
-🌳 Opus 4.6 | 🌿 10% | 🦥 422 in / 2k out | ⏱️ 5h ████████░░ 89% resets 15:40
+🌳 Opus 4.6 | 🌿 10% | 🦥 422 in / 2k out | ⏳ 5h ████████░░ 89% resets 15:40
 ```
 
 or with no bar:
 ```
-🌳 Opus 4.6 | 🌿 10% | ⏱️ 5h 42% resets 14:00
+🌳 Opus 4.6 | 🌿 10% | ⏳ 5h 42% resets 14:00
 ```
 
 or with a local model served by [Ollama](https://ollama.com) (`--ollama`):
@@ -30,8 +30,8 @@ or with a local model served by [Ollama](https://ollama.com) (`--ollama`):
 | 🌳 Model | Active Claude model name |
 | 🌿 Context | Context window usage percentage |
 | 🦥 Tokens | Session token usage (input / output) — optional, see [Options](#options) |
-| ⏱️ Rate Limit | 5-hour rate limit usage bar, percentage, and reset time (24h format) |
-| ⚡ Ollama | Share of the loaded local model in VRAM (the rest runs on CPU) and its size — replaces ⏱️ with `--ollama` |
+| ⏳ Rate Limit | 5-hour rate limit usage bar, percentage, and reset time (24h format) |
+| ⚡ Ollama | Share of the loaded local model in VRAM (the rest runs on CPU) and its size — replaces ⏳ with `--ollama` |
 
 ## Prerequisites
 
