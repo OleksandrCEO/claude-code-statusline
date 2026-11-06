@@ -29,13 +29,13 @@ bar_style = os.environ.get("PLUGIN_BAR_STYLE", "pacman")
 show_ollama = os.environ.get("PLUGIN_SHOW_OLLAMA", "false") == "true"
 
 if not input_data:
-    print("🌳 No Data | 🌿 0% | ⏳ --", end="")
+    print("🌳 No Data | 🌿 0% | ⏰ --", end="")
     sys.exit(0)
 
 try:
     data = json.loads(input_data)
 except Exception:
-    print("🌳 Parse Error | 🌿 0% | ⏳ --", end="")
+    print("🌳 Parse Error | 🌿 0% | ⏰ --", end="")
     sys.exit(0)
 
 # 1. Parse Model
@@ -126,6 +126,6 @@ def ollama_str() -> str:
 parts = ["🌳 " + model, "🌿 " + usage_str]
 if show_tokens:
     parts.append("🦥 " + tokens_str)
-parts.append("⚡ " + ollama_str() if show_ollama else "⏳ " + rate_limit_str)
+parts.append("⚡ " + ollama_str() if show_ollama else "⏰ " + rate_limit_str)
 print(" | ".join(parts), end="")
 '
