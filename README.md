@@ -1,6 +1,6 @@
 # Claude Code Statusline
 
-A custom statusline script for [Claude Code](https://claude.ai/claude-code) that displays real-time session information in your terminal.
+A custom statusline script for [Claude Code](https://claude.ai/claude-code) that displays real-time session information in your terminal. Also works with the [Antigravity CLI](#antigravity-cli).
 
 ![Statusline preview](screenshot.png)
 
@@ -31,6 +31,7 @@ or with a local model served by [Ollama](https://ollama.com) (`--ollama`):
 | 🌿 Context | Context window usage percentage |
 | 🦥 Tokens | Session token usage (input / output) — optional, see [Options](#options) |
 | ⏰ Rate Limit | 5-hour rate limit usage bar, percentage, and reset time (24h format); the icon turns 🍂 above 50% and 🍁 from 90% |
+| ⏰ Quota | Antigravity CLI: the most used quota bucket instead of the 5-hour limit (`7d` = weekly); the reset shows the date when it is a day or more away |
 | ⚡ Ollama | Share of the loaded local model in VRAM (the rest runs on CPU) and its size — replaces ⏰ with `--ollama` |
 
 ## Prerequisites
@@ -74,6 +75,19 @@ For a **project-level** setup, add the same block to `.claude/settings.json` in 
 ### Step 3. Start Claude Code
 
 The statusline will appear automatically.
+
+### Antigravity CLI
+
+Add the same script to `~/.gemini/antigravity-cli/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline.sh"
+  }
+}
+```
 
 ## Options
 

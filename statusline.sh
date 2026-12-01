@@ -39,13 +39,13 @@ except Exception:
     sys.exit(0)
 
 # 1. Parse Model
-model_data = data.get("model", {})
+model_data = data.get("model") or {}  # agy sends null until a model is selected
 model = model_data.get("display_name", "") if isinstance(model_data, dict) else str(model_data)
 if not model or model == "{}":
     model = "Unknown Model"
 
 # 2. Parse Context Window
-cw = data.get("context_window", {})
+cw = data.get("context_window") or {}
 used = cw.get("used_percentage")
 usage_str = str(int(used)) + "%" if used is not None else "0%"
 
@@ -63,10 +63,25 @@ def fmt_tokens(n: int) -> str:
 tokens_str = fmt_tokens(total_in) + " in / " + fmt_tokens(total_out) + " out"
 
 # 4. Parse Rate Limits
-rl = data.get("rate_limits", {})
-rl_5h = rl.get("five_hour", {})
+rl = data.get("rate_limits") or {}
+rl_5h = rl.get("five_hour") or {}
 pct = rl_5h.get("used_percentage")
 reset_ts = rl_5h.get("resets_at")
+limit_name = "5h"
+reset_fmt = "%H:%M"
+
+# agy (Antigravity CLI) reports quota buckets instead: show the most used one
+buckets = [(b["remaining_fraction"], name, b) for name, b in (data.get("quota") or {}).items()
+           if isinstance(b, dict) and b.get("remaining_fraction") is not None and not b.get("disabled")]
+if pct is None and buckets:
+    left, name, bucket = min(buckets, key=lambda b: b[0])
+    pct = 100 - left * 100
+    limit_name = "7d" if "weekly" in name else name
+    secs = bucket.get("reset_in_seconds")
+    if secs is not None:
+        reset_ts = datetime.datetime.now().timestamp() + secs
+        if secs >= 86400:
+            reset_fmt = "%d.%m %H:%M"
 
 rate_limit_str = "--"
 rate_limit_icon = "⏰"
@@ -88,7 +103,7 @@ if pct is not None:
     if reset_ts:
         try:
             dt = datetime.datetime.fromtimestamp(reset_ts)
-            reset_time = dt.strftime("%H:%M")
+            reset_time = dt.strftime(reset_fmt)
         except Exception:
             pass
 
@@ -107,9 +122,9 @@ if pct is not None:
         bar = "█" * filled + "░" * (width - filled)
 
     if bar_style == "none":
-        rate_limit_str = color + "5h " + str(pct_int) + "% resets " + reset_time + reset_color
+        rate_limit_str = color + limit_name + " " + str(pct_int) + "% resets " + reset_time + reset_color
     else:
-        rate_limit_str = color + "5h " + bar + " " + str(pct_int) + "% resets " + reset_time + reset_color
+        rate_limit_str = color + limit_name + " " + bar + " " + str(pct_int) + "% resets " + reset_time + reset_color
 
 # 5. Ollama placement: share of the loaded model that sits in VRAM (the rest runs on CPU)
 def ollama_str() -> str:
